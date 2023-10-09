@@ -45,3 +45,4 @@ _Format_ does the work of changing the formatting settings (in terms of _matplot
 * Pair every _SetSettings_ and _PushSettings_ with a _PopSettings_.
 * Avoid specifying the formatting when possible.  When the formatting must be specified, try to make it as flexible as possible.  Allowing sizes to be scaled with _PlotHelper.formatSettings.Scale_ creates a lot of flexibility.
 * Do not create a _mplstyle_ file for every style required.  When only minor changes are required use an existing _mplstyle_ file and use _overrides_ to modify the required settings.
+* Do create a _mplstyle_ file when a style must be standardized across a large number of projects.
