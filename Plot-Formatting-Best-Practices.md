@@ -38,3 +38,10 @@ PlotHelper.PopSettings()
 _Format_ does the work of changing the formatting settings (in terms of _matplotlib_, this means changing the _rcParams_).  Technically, this only needs to be called after using _SetSettings_ or _PushSettings_ is called.  However, it is recommended as a best practice to call it at the start of all plotting functions.  This ensures the plot will be created the same way every time, even if the _rcParmas_ were inadvertently changed elsewhere.
 
 # Best Practices
+* Use _SetSettings_ to establish the formatting.
+* Within plotting functions, call _PlotHelper.Format().
+* Within plotting functions, do not modify the _rcPararms_.  Instead, use keyword arguments or call functions on the created objects.
+* If the settings must be temporarily changed, use _PushSettings_.
+* Pair every _SetSettings_ and _PushSettings_ with a _PopSettings_.
+* Avoid specifying the formatting when possible.  When the formatting must be specified, try to make it as flexible as possible.  Allowing sizes to be scaled with _PlotHelper.formatSettings.Scale_ creates a lot of flexibility.
+* Do not create a _mplstyle_ file for every style required.  When only minor changes are required use an existing _mplstyle_ file and use _overrides_ to modify the required settings.
