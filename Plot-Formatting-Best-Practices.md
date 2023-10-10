@@ -13,7 +13,7 @@ PlotHelper.PushSettings(...)
 PlotHelper.PopSettings()
 ```
 
-These functions do not actually change the formatting.  They just store the formatting information.
+These functions do not actually change the formatting; that is done with _Format_.  These functions just store the formatting information for later use.
 
 ## SetSettings
 _SetSettings_ is used to establish the default settings.  It is best used at the very beginning of your project.  Settings supplied here will overwrite the internal, built-in settings and become the new defaults.
