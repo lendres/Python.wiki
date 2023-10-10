@@ -34,9 +34,7 @@ PlotHelper.PopSettings()
 ```
 are equivalent.
 
-It is best used when some formatting styles need to be changed for specific plots.    Note that 
-
-
+_Push_ and _Pop_ are best used when some formatting styles need to be changed for specific plots.  Or to alternate between formatting styles.
 
 ## Examples
 
