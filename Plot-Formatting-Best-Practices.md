@@ -6,24 +6,40 @@ Conceptually, this means removing all the formatting commands from the plot func
 This page describes how to utilize all the formatting mechanisms to achieve the best results.
 
 # SetSettings, PushSettings, and PopSettings
-To establish or temporarily change the format settings, the functions
+To establish or temporarily change the format settings, the functions below are used.
 ```python
 PlotHelper.SetSettings(...)
 PlotHelper.PushSettings(...)
 PlotHelper.PopSettings()
 ```
-are used.
 
-The functions do not actually change the formatting.  They just establish what the formatting is.
+These functions do not actually change the formatting.  They just store the formatting information.
 
 ## SetSettings
-_SetSettings_ is used to overwrite all the existing settings.  It is best used at the very beginning of your project.  Note that while all the settings are overridden, they can be restored with _PopSettings_.
+_SetSettings_ is used to establish the default settings.  It is best used at the very beginning of your project.  Settings supplied here will overwrite the internal, built-in settings and become the new defaults.
 
-## PushSettings
-_PushSettings_ is used to overwrite some settings while retaining the remaining.  It is best used when some formatting styles need to be changed for specific plots.  The original settings can be restored with _PopSettings_.
+## PushSettings and PopSettings
+_PushSettings_ is used to temporarily overwrite the format settings.  The original settings can be restored with _PopSettings_.  _Push_ and _Pop_ should always be called in pairs.  However, _PushSettings_ uses an _autopop_ technique.  If _Push_ is called again before calling _Pop_, _Push_ will automatically call _Pop_.  Therefore,
+```python
+PlotHelper.PushSettings(...)
+PlotHelper.PopSettings()
+PlotHelper.PushSettings(...)
+PlotHelper.PopSettings()
+```
+and
+```python
+PlotHelper.PushSettings(...)
+PlotHelper.PushSettings(...)
+PlotHelper.PopSettings()
+```
+are equivalent.
 
-## PopSettings
-_PopSettings_ restores the last settings that were in effect when the last call to _SetSettings_ or _PushSettings_ was made.
+It is best used when some formatting styles need to be changed for specific plots.    Note that 
+
+
+
+## Examples
+
 
 ```python
 PlotHelper.SetSettings(...)
@@ -36,6 +52,9 @@ PlotHelper.PopSettings()
 
 # Format
 _Format_ does the work of changing the formatting settings (in terms of _matplotlib_, this means changing the _rcParams_).  Technically, this only needs to be called after using _SetSettings_ or _PushSettings_ is called.  However, it is recommended as a best practice to call it at the start of all plotting functions.  This ensures the plot will be created the same way every time, even if the _rcParmas_ were inadvertently changed elsewhere.
+
+# ResetSettings
+_ResetSettings_ restores the original, built-in settings and erases settings provided by _SetSettings_.
 
 # Best Practices
 * Use _SetSettings_ to establish the formatting.
