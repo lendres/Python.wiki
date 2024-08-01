@@ -13,7 +13,7 @@ axeses = plt.subplots(2, 2)
 Below are some general definitions that are used in the library.
 
 ### Plot and Figure
-The nomenclature used follows that of Python which is to use _plot_ differently than how it might be used colloquially.  That is, what Matplotlib calls a _Figure_ might be called a _plot_ in more general usage.
+The nomenclature used follows that of Python, which uses _plot_ differently than how it might be used colloquially.  That is, what Matplotlib calls a _Figure_ might be called a _plot_ in more general usage.
 * Plot/plotting - Used to indicate the creation of lines, bars, patches, and other graphics/display of the data.  For example, plot a line.
 * Figure - Used to indicate a Matplotlib figure.
 
@@ -46,6 +46,21 @@ Creates a new figure and does initial formatting.
 * Plot lines, curves, patches, et cetera.
 * Finalize the plot (don't call `plt.show()`).
 
+### FormatNew___Figure
+Combines `Format` and `New__Figure` from above.  This means calling `PlotHelper.Format()`, creating a new figure, and doing additional initial formatting.
+
+This syntax/functionality is included because there are a few use cases that require it.  However, it is strongly recommended to avoid it when possible.  If used, the user should be aware that it may break 3rd party libraries that do not expect this behavior.
+
+#### Do
+* Call `PlotHelper.Format()`.
+* Create a new figure and axis (or axes).
+* Specialized formatting of the plot (things outside the scope of the _*mpstyle files and `PlotHelper.Format()`).
+
+#### Don't
+* Call `PlotHelper.Format()` (this should be done before calling `New___Figure`).
+* Plot lines, curves, patches, et cetera.
+* Finalize the plot (don't call `plt.show()`).
+
 #### Return
 * Figure and axis/axes.
 
@@ -68,7 +83,7 @@ This is where the data is graphically created.  Its use cases would be to standa
 #### Don't
 * Do other formatting of the plot.
 * Label the title, x-axis, or y-axis.
-* Finalize the plot (don't call _plt.show()_).
+* Finalize the plot (don't call `plt.show()`).
 
 #### Example
 ```python
@@ -78,17 +93,18 @@ def PlotCurves(axes, x, y, yPredicted):
 ```
 
 ### New___Plot
-This combines _New_ and _Plot_ from above.
+This combines `New__Figure` and `Plot__` from above.
 
 #### Do
 * Create a new figure and axis (or axes).
-* Some initial formatting of the plot.
 * Plot lines, patches, et cetera.
 * Format the lines, et cetera.
 * Label the lines (for the legend).
 
 #### Don't
-* Finalize a plot (don't call _plt.show()_).
+* Call `PlotHelper.Format()` (this should be done before calling `New___Plot`).
+* Finalize a plot (don't call `plt.show()`).
+* Create the legend.
 
 #### Return
 * Figure and axes/axeses.
